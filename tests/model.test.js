@@ -95,3 +95,11 @@ test('rival guesses', () => {
   assert.equal(M.guessWinStay([{ pond: R, outcome: 0 }]), L);
   assert.equal(M.guessWinStay([{ pond: R, outcome: 1 }]), R);
 });
+
+test('the lily pad grid adds up to 1 and agrees with the reported learning rates', () => {
+  const l = new M.Learner(), casts = M.playSimulated({ aCatch: 0.7, aMiss: 0.25, b: 7, k: 0.5 }, M.makeSchedule(14), M.rng(14));
+  for (const c of casts) l.observe(c.pond, c.outcome);
+  const p = l.pairs(), read = l.read(), mean = (pick) => p.reduce((s, w, i) => s + w * M.ALPHAS[pick(i)], 0);
+  assert.equal(p.length, 256); assert.ok(Math.abs(p.reduce((a, b) => a + b, 0) - 1) < 1e-9);
+  assert.ok(Math.abs(mean((i) => Math.floor(i / 16)) - read.aCatch.mean) < 1e-9 && Math.abs(mean((i) => i % 16) - read.aMiss.mean) < 1e-9);
+});

@@ -2,10 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as M from '../model.js';
-import { render, pct, compare } from '../report.js';
+import { render, pct, compare, spokes } from '../report.js';
+import { EXAMPLE as example, firing } from '../story.js';
 const results = JSON.parse(readFileSync(new URL('../results/results.json', import.meta.url)));
-const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-const example = Function(`return (${app.match(/EXAMPLE = (\{.*\});/)[1]})`)();
 const schedule = M.makeSchedule(example.seed);
 const casts = M.playSimulated(example.truth, schedule, M.rng(example.seed));
 const clean = (h) => assert.doesNotMatch(h, /NaN|undefined|Infinity|null/);
@@ -40,4 +39,12 @@ test('the comparison with the simple rules is always true', () => {
   assert.match(compare({ model: 80, repeat: 79, winStay: 83 }), /^One of the/);
   assert.match(compare({ model: 83, repeat: 79, winStay: 83 }), /^It tied/);
   assert.match(compare({ model: 90, repeat: 79, winStay: 83 }), /^It beat both/);
+});
+test('the wheel has one spoke per cast, fish out and misses in, longer for more surprise', () => {
+  const { list, t, hits } = render({ casts, schedule, results, truth: null });
+  assert.equal(list.length, 100); assert.equal(list.filter((s) => s.right).length, hits.model);
+  list.forEach((s, i) => { const a = Math.hypot(s.x1, s.y1), b = Math.hypot(s.x2, s.y2); assert.equal(b > a, !!casts[i].outcome); assert.ok(Math.abs(Math.abs(b - a) - 10 - 84 * Math.abs(t[i].surprise)) < 1e-6); });
+});
+test('the drawn neuron bursts, pauses or stays steady with the surprise', () => {
+  assert.deepEqual([0.5, -0.5, 0, 0.05].map(firing), ['burst', 'pause', 'steady', 'steady']);
 });
