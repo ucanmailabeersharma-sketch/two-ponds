@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Ponds</title>
+<meta name="description" content="A two-minute fishing game. A small AI learns how you learn and guesses each cast before you make it.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-stage="intro">
+<a class="skip" href="#main">Skip to the game</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main id="main">
+  <section id="intro">
+    <h1 id="title" aria-label="Two Ponds">Two Ponds</h1>
+    <p class="lead">Fish two ponds for 100 casts. One has more fish, and sometimes they swap. While you play, a small AI works out how you learn and guesses each cast before you make it.</p>
+    <div class="actions">
+      <button id="start" class="primary">Start fishing</button>
+      <button id="example" class="quiet">Watch an example player</button>
+    </div>
+    <p class="fine">About two minutes. Your casts stay on this page and are never sent or saved. This is not a medical or psychological test.</p>
+  </section>
+
+  <section id="game" aria-label="The game" hidden>
+    <button class="pond" id="pond-0"><span>Left pond</span></button>
+    <button class="pond" id="pond-1"><span>Right pond</span></button>
+    <div id="splash" aria-hidden="true">
+      <i id="bobber"></i>
+      <svg id="koi" viewBox="0 0 120 60"><path d="M4 12c14 4 22 10 27 17C41 16 58 9 76 11c20 2 34 10 40 19-7 9-21 17-40 19-18 1-35-6-45-19-5 8-14 14-27 18 5-7 7-12 7-18S9 19 4 12Z" fill="#e0602a"/><path d="M52 14c9-4 20-4 28-2-1 8-7 14-15 15-7 0-12-6-13-13ZM88 34c6-2 11 0 14 4-5 5-11 8-18 9-2-5 0-11 4-13Z" fill="#fbf4ea"/><circle cx="104" cy="26" r="2.6" fill="#1c2b2a"/></svg>
+    </div>
+    <div class="hud">
+      <p id="status" role="status" aria-live="polite">Pick a pond. Tap it, or press the left or right arrow key.</p>
+      <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+      <p class="counts"><span id="count">Cast 1 of 100</span><span id="fish">0 fish</span></p>
+      <button id="stop" class="quiet" hidden>Stop here and see results</button>
+    </div>
+  </section>
+
+  <article id="results" tabindex="-1" hidden></article>
+</main>
+<noscript><p class="noscript">Two Ponds needs JavaScript. It runs the game and the AI on your own device.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
