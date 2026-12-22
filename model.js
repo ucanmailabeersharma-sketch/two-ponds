@@ -187,6 +187,13 @@ export class Learner {
     this.ready = false;
   }
 
+  // How likely each pair of learning rates is, 16 catch rates by 16 miss rates.
+  pairs() {
+    const out = new Float64Array(this.nPair);
+    for (let i = 0; i < this.w.length; i++) out[Math.floor(i / this.nRest)] += this.w[i];
+    return out;
+  }
+
   // Best guesses, 80% ranges, and how sure the catch/miss comparison is.
   read() {
     const nA = ALPHAS.length, nB = BETAS.length, nK = this.kappas.length;

@@ -4,7 +4,7 @@ A two-minute fishing game. One pond has more fish, and sometimes the ponds swap.
 
 **Play it:** https://ucanmailabeersharma-sketch.github.io/two-ponds/
 
-No time to play? Press "Watch an example player" for a simulated game and the full results page.
+No time to play? Press "Watch an example" for a simulated game and the full results page. Scroll down the first page for two live demos: a tank that fills to what you expect, and 256 lily pads that show the AI narrowing down how a simulated player learns.
 
 ## The idea
 
@@ -42,16 +42,18 @@ All on simulated players, whose true numbers are known. It has **not** been test
 ## Run it
 
     python3 -m http.server 8769      # then open http://localhost:8769
-    node --test                      # 17 tests, no installs needed
+    node --test                      # 20 tests, no installs needed
     node validate.mjs all            # repeats the study, about 30 seconds
 
 | File | What it does |
 | --- | --- |
 | `model.js` | the game rules, the player model and the AI |
 | `validate.mjs` | the study on simulated players; writes `results/results.json` |
-| `report.js` | the results page and its charts |
-| `scene.js` | the ponds, drawn by a WebGL shader |
-| `app.js` | the game itself |
+| `app.js` | the game itself, and its sounds |
+| `scene.js` | the title that turns into the game; the water is a WebGL shader |
+| `koi.js` | the koi, lily pads and lotus, drawn by code |
+| `story.js` | the two demos below the title |
+| `report.js` | the results page, its charts and the picture you can save |
 | `LEARN.md` | the ideas explained step by step |
 
 ## Limits
@@ -62,11 +64,11 @@ All on simulated players, whose true numbers are known. It has **not** been test
 
 ## Privacy
 
-Everything runs in the browser. Casts are never sent or saved.
+Everything runs in the browser. Casts are never sent or saved. The page loads its typeface from Google Fonts.
 
 ## How AI was used
 
-Claude (Anthropic's Claude Code) wrote the code, the drawing, the tests, the study and the text on 2026-12-22. No libraries, images or datasets were used. The model inside the game is a separate, small reinforcement learning model that runs on your device. It is not Claude.
+Claude (Anthropic's Claude Code) wrote the code, the drawings, the tests, the study and the text on 2026-12-22. No code libraries, images or datasets were used. The typeface is Figtree, loaded from Google Fonts. The model inside the game is a separate, small reinforcement learning model that runs on your device. It is not Claude.
 
 ## Sources
 

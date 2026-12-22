@@ -4,39 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Ponds</title>
-<meta name="description" content="A two-minute fishing game. A small AI learns how you learn and guesses each cast before you make it.">
+<meta name="description" content="A two-minute fishing game. A small AI works out how you learn and guesses each cast before you make it.">
+<meta name="theme-color" content="#ffc4d3">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-stage="intro">
+<body data-stage="home">
 <a class="skip" href="#main">Skip to the game</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-
 <main id="main">
-  <section id="intro">
-    <h1 id="title" aria-label="Two Ponds">Two Ponds</h1>
-    <p class="lead">Fish two ponds for 100 casts. One has more fish, and sometimes they swap. While you play, a small AI works out how you learn and guesses each cast before you make it.</p>
-    <div class="actions">
-      <button id="start" class="primary">Start fishing</button>
-      <button id="example" class="quiet">Watch an example player</button>
+  <section id="stage" aria-label="Two Ponds">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <svg id="letters" aria-hidden="true"></svg>
+    <canvas id="life" aria-hidden="true"></canvas>
+    <nav class="home-only" aria-label="Page"><a href="#surprise">How it works</a><a href="https://github.com/ucanmailabeersharma-sketch/two-ponds">Code</a></nav>
+    <div id="copy" class="home-only">
+      <h1>Two Ponds</h1>
+      <p class="lead">Go fishing. A small AI will work out how you learn.</p>
+      <div class="actions">
+        <button class="btn dark" data-play>Start fishing</button>
+        <button class="btn clear" id="example">Watch an example</button>
+      </div>
+      <p class="fine">Two minutes. Your casts never leave this page.</p>
     </div>
-    <p class="fine">About two minutes. Your casts stay on this page and are never sent or saved. This is not a medical or psychological test.</p>
+    <div id="game" hidden>
+      <p class="score"><b id="fish">0</b><span id="fish-word">fish</span></p>
+      <p class="score right"><b id="count">1</b><span>of 100 casts</span></p>
+      <button class="pond" id="pond-0" aria-label="Left pond"></button>
+      <button class="pond" id="pond-1" aria-label="Right pond"></button>
+      <div class="hud">
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="track" aria-hidden="true"></div>
+        <div class="tools"><button id="sound" class="text" aria-pressed="true">Sound on</button><button id="stop" class="text" hidden>Stop and see results</button><button id="leave" class="text">Leave the game</button></div>
+      </div>
+    </div>
   </section>
 
-  <section id="game" aria-label="The game" hidden>
-    <button class="pond" id="pond-0"><span>Left pond</span></button>
-    <button class="pond" id="pond-1"><span>Right pond</span></button>
-    <div id="splash" aria-hidden="true">
-      <i id="bobber"></i>
-      <svg id="koi" viewBox="0 0 120 60"><path d="M4 12c14 4 22 10 27 17C41 16 58 9 76 11c20 2 34 10 40 19-7 9-21 17-40 19-18 1-35-6-45-19-5 8-14 14-27 18 5-7 7-12 7-18S9 19 4 12Z" fill="#e0602a"/><path d="M52 14c9-4 20-4 28-2-1 8-7 14-15 15-7 0-12-6-13-13ZM88 34c6-2 11 0 14 4-5 5-11 8-18 9-2-5 0-11 4-13Z" fill="#fbf4ea"/><circle cx="104" cy="26" r="2.6" fill="#1c2b2a"/></svg>
-    </div>
-    <div class="hud">
-      <p id="status" role="status" aria-live="polite">Pick a pond. Tap it, or press the left or right arrow key.</p>
-      <div class="meter" aria-hidden="true"><i id="fill"></i></div>
-      <p class="counts"><span id="count">Cast 1 of 100</span><span id="fish">0 fish</span></p>
-      <button id="stop" class="quiet" hidden>Stop here and see results</button>
-    </div>
-  </section>
+  <div id="story">
+    <section id="surprise">
+      <canvas id="tank" aria-hidden="true"></canvas>
+      <div class="top">
+        <h2>You learn from surprise.</h2>
+        <p>The water is how likely you think a fish is. Each cast moves it by one number: what happened, minus what you expected. This AI learns from that number. Dopamine neurons in your brain appear to signal it too.</p>
+      </div>
+      <p id="level"><b>50%</b> <span>expected</span></p>
+      <div class="panel">
+        <div class="pair"><button class="btn hot" id="hit">Catch a fish</button><button class="btn pale" id="miss">Catch nothing</button></div>
+        <dl id="sum" aria-live="polite">
+          <div><dt>Expected</dt><dd id="s-old">50%</dd></div><i>+</i>
+          <div><dt>Learning rate</dt><dd id="s-rate">40%</dd></div><i>×</i>
+          <div><dt>Surprise</dt><dd id="s-gap">0.00</dd></div><i>=</i>
+          <div><dt>Now expect</dt><dd id="s-new">50%</dd></div>
+        </dl>
+        <label for="rate">Learning rate: how far each surprise moves you</label>
+        <input id="rate" type="range" min="5" max="100" step="5" value="40">
+        <canvas id="spikes" role="img" aria-label="A drawing of a dopamine neuron firing. It bursts after a good surprise, pauses after a bad one and stays steady when nothing is surprising."></canvas>
+        <p class="cap"><b id="fire">Steady: nothing is surprising yet.</b> How a dopamine neuron would answer, drawn from the model. It is not a recording.</p>
+      </div>
+    </section>
+
+    <section id="belief">
+      <div class="hold"><canvas id="pool" aria-hidden="true"></canvas>
+        <div class="words">
+          <h2>256 lily pads, one for each way to learn.</h2>
+          <p>Each pad pairs two learning rates: how far a catch moves you, and how far a miss does. Pads that explain the casts grow. The rest shrink.</p>
+          <p class="big" aria-hidden="true"><b id="b-count">0</b><span>casts by a simulated player</span></p>
+          <p class="small">The flower marks the true answer, which the AI never sees. Your game is 100 casts, so your pond will be less certain than this one.</p>
+        </div>
+        <figure><canvas id="pads" role="img" aria-label="A grid of 256 lily pads. As casts come in, pads near the player’s true learning rates grow and the others shrink."></canvas>
+          <figcaption><span>Learns little from a catch</span><span>Learns a lot</span></figcaption><span class="up">Learns a lot from a miss</span></figure>
+      </div>
+    </section>
+
+    <section id="end">
+      <h2>Your turn.</h2>
+      <p>One pond has more fish. Sometimes they swap. Before every cast, the AI locks in a guess about where you’ll go.</p>
+      <button class="btn dark" data-play>Start fishing</button>
+      <footer>
+        <p>This is not a medical or psychological test. It reads choices, not brain activity.</p>
+        <p>Claude, an AI tool made by Anthropic, wrote the code, the drawings and the words. The typeface is Figtree, from Google Fonts.</p>
+        <p><a href="https://github.com/ucanmailabeersharma-sketch/two-ponds">Code and tests</a> <a href="https://doi.org/10.1126/science.275.5306.1593">Schultz, Dayan and Montague (1997)</a> <a href="https://doi.org/10.7554/eLife.49547">Wilson and Collins (2019)</a></p>
+      </footer>
+    </section>
+  </div>
 
   <article id="results" tabindex="-1" hidden></article>
 </main>

@@ -10,9 +10,11 @@ Read this before you submit. The rules say you should be able to explain your pr
 
 *Try it:* you expect 0.8, get nothing, and your rate after a miss is 0.25. What do you expect next? (Answer: 0.8 + 0.25 × (0 − 0.8) = 0.6.)
 
+*See it move:* open the game's first page and scroll to "You learn from surprise." The water is the expectation, and the slider is the learning rate.
+
 **4. Why the brain part is real.** Dopamine neurons fire more when a reward is better than predicted and less when it is worse. That is the surprise number. Schultz, Dayan and Montague described this in 1997. The game does not measure dopamine. It uses the same equation.
 
-**5. Working backwards.** The AI sees only your picks and results. For each of 40,960 possible players it asks, "How likely would this player be to make that cast?" Players who predicted your cast well gain weight, and the rest lose it. That is Bayes' rule. After 100 casts, the weight piles up on players like you.
+**5. Working backwards.** The AI sees only your picks and results. For each of 40,960 possible players it asks, "How likely would this player be to make that cast?" Players who predicted your cast well gain weight, and the rest lose it. That is Bayes' rule. After 100 casts, the weight piles up on players like you. The 256 lily pads on the first page show this: each pad is one pair of learning rates, and its size is its weight.
 
 **6. Guessing first.** Before each cast, the AI lets all the possible players vote, weighted by how well they have done so far. A test checks that a guess never uses the cast it is guessing.
 
